@@ -58,7 +58,7 @@ def test_get_one_obj(read_objects):
 def test_post_obj(create_obj, data):
     create_obj.post_a_obj(data)
     create_obj.check_status_code_200()
-    create_obj.check_title_create_obj()
+    create_obj.check_body_name(data[0])
     create_obj.check_data_response()
 
 
@@ -84,5 +84,5 @@ def test_patch_a_obj(update_new_obj, create_obj_id):
 @allure.feature('Object')
 @pytest.mark.medium
 def test_delete_obj(delete_obj, create_obj_id):
-    delete_obj.delete_a_obj(id_obj=create_obj_id)
+    delete_obj.delete_a_obj(create_obj_id)
     delete_obj.check_status_code_200()

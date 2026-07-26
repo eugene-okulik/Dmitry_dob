@@ -25,9 +25,6 @@ class UpdateObj(BaseEndpoint):
         )
         return self.response
 
-    def check_body_name(self, name):
-        assert self.response.json()['name'] == name, ErrorMessages.WRONG_TITLE.value
-
     def check_body(self, data):
         assert self.response.json()['data'] == data, ErrorMessages.WRONG_BODY.value
 

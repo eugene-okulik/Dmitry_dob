@@ -25,9 +25,6 @@ class PostObj(BaseEndpoint):
         self.id = self.response.json()['id']
         return self.response
 
-    def check_title_create_obj(self):
-        assert self.response.json()['name'] == self.title_obj, ErrorMessages.WRONG_TITLE.value
-
     def check_data_response(self):
         assert self.response.json()['data'] == {
             "color": self.color,
