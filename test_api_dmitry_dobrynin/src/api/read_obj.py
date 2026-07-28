@@ -20,5 +20,5 @@ class GetObj(BaseEndpoint):
     def check_len_reponse_body(self, lenght):
         assert len(self.response.json()) == lenght, ErrorMessages.WRONG_LEN_OBJ.value
 
-    def check_title_first_obj(self, name):
+    def check_title_one_obj(self, name):
         assert self.response.json()['name'] == name, ErrorMessages.WRONG_TITLE.value

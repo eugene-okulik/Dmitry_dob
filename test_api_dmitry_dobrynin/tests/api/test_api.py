@@ -37,11 +37,11 @@ def test_get_all_obj(read_objects):
 
 @allure.feature('Object')
 @pytest.mark.medium
-def test_get_one_obj(read_objects):
-    read_objects.read_one_obj(1)
+def test_get_one_obj(read_objects, create_obj_id):
+    read_objects.read_one_obj(create_obj_id)
     read_objects.check_status_code_200()
     read_objects.check_len_reponse_body(3)
-    read_objects.check_title_first_obj('First object')
+    read_objects.check_title_one_obj('Test object')
 
 
 @allure.feature('Object')
@@ -58,8 +58,7 @@ def test_get_one_obj(read_objects):
 def test_post_obj(create_obj, data):
     create_obj.post_a_obj(data)
     create_obj.check_status_code_200()
-    create_obj.check_body_name(data[0])
-    create_obj.check_data_response()
+    create_obj.check_body()
 
 
 @allure.feature('Object')
@@ -68,7 +67,7 @@ def test_put_a_obj(update_new_obj, create_obj_id):
     update_new_obj.put_obj(TEST_BODY_PUT, id_obj=create_obj_id)
     update_new_obj.check_status_code_200()
     update_new_obj.check_body_name(name['name'])
-    update_new_obj.check_body(data)
+    update_new_obj.check_data_body(data)
     update_new_obj.check_id()
 
 

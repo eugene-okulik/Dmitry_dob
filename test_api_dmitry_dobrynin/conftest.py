@@ -24,13 +24,11 @@ def update_new_obj():  # для методов put and patch
 
 
 @pytest.fixture()
-def create_obj_id():  # Cоздание и удаление тестовой сущности
+def create_obj_id(create_obj):  # Cоздание и удаление тестовой сущности
     data = ("Test object", "test_color", "test_size")
-    obj = PostObj()
-    response = obj.post_a_obj(data)
+    response = create_obj.post_a_obj(data)
     id_obj = response.json()['id']
     yield id_obj
-    DeleteObj().delete_a_obj(id_obj)
 
 
 @pytest.fixture()  # для метода delete
