@@ -20,8 +20,8 @@ class ObjUser(HttpUser):
                 "data": {
                     "color": fake.color(),
                     "size": choice(['small', 'medium', 'large'])
-                    }
                 }
+            }
         )
         self.lst_obj.append(str(response.json()['id']))
 
@@ -44,8 +44,8 @@ class ObjUser(HttpUser):
                 "data": {
                     "color": fake.color(),
                     "size": choice(['small', 'medium', 'large'])
-                    }
                 }
+            }
         )
         self.lst_obj.append(str(response.json()['id']))
 
@@ -61,8 +61,8 @@ class ObjUser(HttpUser):
                     "data": {
                         "color": fake.color(),
                         "size": choice(['small', 'medium', 'large'])
-                        }
-                    }, name="/object/[id]"
+                    }
+                }, name="/object/[id]"
             )
 
     @task(1)
@@ -73,7 +73,7 @@ class ObjUser(HttpUser):
                 f"{self.base_path}/{id}",
                 json={
                     "name": fake.sentence(nb_words=3)
-                    }, name="/object/[id]"
+                }, name="/object/[id]"
             )
 
     @task(1)
